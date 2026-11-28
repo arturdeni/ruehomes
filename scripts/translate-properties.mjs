@@ -30,11 +30,12 @@ const DRY_RUN = args.includes("--dry-run");
 const FORCE = args.includes("--force");
 const ONLY_ID = args.includes("--id") ? args[args.indexOf("--id") + 1] : null;
 
-const READ_ENDPOINT = process.env.VITE_HYGRAPH_ENDPOINT;
-const WRITE_ENDPOINT = process.env.HYGRAPH_MUTATION_ENDPOINT || READ_ENDPOINT;
+// Leemos y escribimos en el endpoint sin caché (el del token) para trabajar con datos frescos
+const WRITE_ENDPOINT = process.env.HYGRAPH_MUTATION_ENDPOINT || process.env.VITE_HYGRAPH_ENDPOINT;
+const READ_ENDPOINT = WRITE_ENDPOINT;
 const TOKEN = process.env.HYGRAPH_WRITE_TOKEN;
 
-if (!READ_ENDPOINT) throw new Error("Falta VITE_HYGRAPH_ENDPOINT");
+if (!READ_ENDPOINT) throw new Error("Falta VITE_HYGRAPH_ENDPOINT o HYGRAPH_MUTATION_ENDPOINT");
 if (!TOKEN && !DRY_RUN) throw new Error("Falta HYGRAPH_WRITE_TOKEN (o usa --dry-run)");
 
 const MODEL = "claude-opus-5-5";
