@@ -24,14 +24,14 @@ const ValoresSection = () => {
     {
       title: t("Profesionalidad"),
       description: t(
-        "Equipo altamente cualificado con años de experiencia en el sector inmobiliario."
+        "Trabajamos con rigor, transparencia y compromiso para ofrecer un servicio inmobiliario de excelencia."
       ),
       icon: profesionalidadIcon,
     },
     {
       title: t("Confianza"),
       description: t(
-        "Más de 15 años construyendo relaciones duraderas basadas en la confianza mutua."
+        "Nuestra profesionalidad y experiencia nos permiten ofrecer un asesoramiento cercano, eficaz y de confianza."
       ),
       icon: confianzaIcon,
     },
