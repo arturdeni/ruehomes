@@ -328,7 +328,16 @@ const ContactForm = ({
             className="form-checkbox"
           />
           <label htmlFor="acceptPrivacy" className="form-privacy-label">
-            {t("Acepto la política de privacidad y el tratamiento de mis datos personales")}
+            {t("Acepto la")}{" "}
+            <a
+              href="/politica-privacidad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="form-privacy-link"
+            >
+              {t("política de privacidad")}
+            </a>{" "}
+            {t("y el tratamiento de mis datos personales")}
           </label>
         </div>
         {errors.acceptPrivacy && (
@@ -480,6 +489,12 @@ const ContactForm = ({
           font-weight: 300;
           line-height: 1.5;
           cursor: pointer;
+        }
+
+        .form-privacy-link {
+          color: inherit;
+          text-decoration: underline;
+          text-underline-offset: 2px;
         }
 
         .form-submit-error {

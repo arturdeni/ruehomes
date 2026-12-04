@@ -1,67 +1,24 @@
+import { useRef } from "react";
 import { X } from "lucide-react";
 import "./LegalModal.css";
 import { useLanguage } from "../../i18n/LanguageContext";
 import legalCa from "../../i18n/legalCa";
+import privacyPolicy from "../../legal/privacyPolicy";
+
+const PRIVACY = "Política de Privacidad";
+
+const getContent = (section, lang) => {
+  if (section === PRIVACY) {
+    const policy = privacyPolicy[lang] || privacyPolicy.es;
+    return {
+      title: policy.title,
+      content: `<p class="legal-updated">${policy.lastUpdated}</p>${policy.content}`,
+    };
+  }
+  return (lang === "ca" && legalCa[section]) || legalContent[section];
+};
 
 const legalContent = {
-  "Política de Privacidad": {
-    title: "Política de Privacidad",
-    content: `
-      <h3>1. Responsable del Tratamiento</h3>
-      <p>
-        RUE HOMES REAL ESTATE S.L., con NIF B09832320 y domicilio en Rambla Catalunya, 79 Entresuelo 2a - Barcelona (08007),
-        es el responsable del tratamiento de los datos personales que nos facilites a través de esta web.
-      </p>
-      <p>
-        <strong>Registro Mercantil:</strong> El titular de la presente página web se encuentra inscrito en el Registro Mercantil de Barcelona de conformidad con lo previsto en los artículos 18 del Código de Comercio y 6 del Reglamento del Registro Mercantil, al haber quedado INSCRITA la escritura notarial de cambio de denominación, ampliación de objeto, modificación de los artículos 1º y 2º de los estatutos sociales, en el TOMO/I.R.U.S. 1000381757155, FOLIO 1, HOJA B 576887, INSCRIPCION 4.
-      </p>
-
-      <h3>2. Datos que Recopilamos</h3>
-      <p>
-        Recopilamos los siguientes datos personales cuando utilizas nuestros servicios:
-      </p>
-      <ul>
-        <li>Nombre y apellidos</li>
-        <li>Dirección de correo electrónico</li>
-        <li>Número de teléfono</li>
-        <li>ID de usuario de redes sociales (cuando interactúas con nosotros a través de estas plataformas)</li>
-        <li>Información sobre propiedades de interés</li>
-      </ul>
-      <p>
-        <strong>Uso de la API de Meta:</strong> Esta aplicación propiedad de RUE HOMES REAL ESTATE S.L.
-        utiliza los datos de la API de Meta para gestionar comentarios y mensajes de la cuenta de Rue Homes
-        con fines de atención al cliente. No compartimos datos con terceros.
-      </p>
-
-      <h3>3. Finalidad del Tratamiento</h3>
-      <p>
-        Utilizamos tus datos personales para:
-      </p>
-      <ul>
-        <li>Gestionar consultas y solicitudes de información</li>
-        <li>Proporcionar servicios inmobiliarios</li>
-        <li>Enviar comunicaciones comerciales (con tu consentimiento)</li>
-        <li>Mejorar nuestros servicios</li>
-      </ul>
-
-      <h3>4. Base Legal</h3>
-      <p>
-        El tratamiento de tus datos se basa en tu consentimiento y en la ejecución de servicios solicitados.
-      </p>
-
-      <h3>5. Tus Derechos</h3>
-      <p>
-        Tienes derecho a acceder, rectificar, suprimir, limitar, portabilidad y oposición al tratamiento
-        de tus datos. Para ejercer estos derechos, contacta con nosotros en info@ruehomes.com.
-      </p>
-
-      <h3>6. Conservación de Datos</h3>
-      <p>
-        Conservaremos tus datos mientras mantengas relación con nosotros o durante el tiempo necesario
-        para cumplir con obligaciones legales.
-      </p>
-    `,
-  },
   "Términos y Condiciones": {
     title: "Términos y Condiciones",
     content: `
@@ -249,11 +206,22 @@ const legalContent = {
   },
 };
 
-const LegalModal = ({ isOpen, onClose, section }) => {
+const LegalModal = ({ isOpen, onClose, section, onSectionChange }) => {
   const { lang, t } = useLanguage();
+  const bodyRef = useRef(null);
   if (!isOpen || !section) return null;
 
-  const content = (lang === "ca" && legalCa[section]) || legalContent[section];
+  const content = getContent(section, lang);
+  if (!content) return null;
+
+  // Enlaces internos entre textos legales (p. ej. «Política de Cookies» dentro de la de privacidad)
+  const handleBodyClick = (e) => {
+    const link = e.target.closest("[data-legal]");
+    if (!link || !onSectionChange) return;
+    e.preventDefault();
+    onSectionChange(link.dataset.legal);
+    if (bodyRef.current) bodyRef.current.scrollTop = 0;
+  };
 
   return (
     <div className="legal-modal-overlay" aria-labelledby="modal-title" role="dialog" aria-modal="true" onClick={onClose}>
@@ -273,8 +241,9 @@ const LegalModal = ({ isOpen, onClose, section }) => {
           </div>
 
           {/* Content */}
-          <div className="legal-modal-body">
+          <div className="legal-modal-body" ref={bodyRef}>
             <div
+              onClick={handleBodyClick}
               className="legal-modal-text"
               dangerouslySetInnerHTML={{ __html: content.content }}
             />

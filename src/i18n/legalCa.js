@@ -8,62 +8,6 @@ const registreMercantil = `
       </p>`;
 
 const legalCa = {
-  "Política de Privacidad": {
-    title: "Política de Privacitat",
-    content: `
-      <h3>1. Responsable del Tractament</h3>
-      <p>
-        RUE HOMES REAL ESTATE S.L., amb NIF B09832320 i domicili a la Rambla de Catalunya, 79, entresòl 2a - Barcelona (08007),
-        és la responsable del tractament de les dades personals que ens facilitis a través d'aquest web.
-      </p>
-      ${registreMercantil}
-
-      <h3>2. Dades que Recollim</h3>
-      <p>
-        Recollim les dades personals següents quan utilitzes els nostres serveis:
-      </p>
-      <ul>
-        <li>Nom i cognoms</li>
-        <li>Adreça de correu electrònic</li>
-        <li>Número de telèfon</li>
-        <li>ID d'usuari de xarxes socials (quan interactues amb nosaltres a través d'aquestes plataformes)</li>
-        <li>Informació sobre propietats d'interès</li>
-      </ul>
-      <p>
-        <strong>Ús de l'API de Meta:</strong> Aquesta aplicació, propietat de RUE HOMES REAL ESTATE S.L.,
-        utilitza les dades de l'API de Meta per gestionar comentaris i missatges del compte de Rue Homes
-        amb finalitats d'atenció al client. No compartim dades amb tercers.
-      </p>
-
-      <h3>3. Finalitat del Tractament</h3>
-      <p>
-        Utilitzem les teves dades personals per:
-      </p>
-      <ul>
-        <li>Gestionar consultes i sol·licituds d'informació</li>
-        <li>Prestar serveis immobiliaris</li>
-        <li>Enviar comunicacions comercials (amb el teu consentiment)</li>
-        <li>Millorar els nostres serveis</li>
-      </ul>
-
-      <h3>4. Base Legal</h3>
-      <p>
-        El tractament de les teves dades es basa en el teu consentiment i en l'execució dels serveis sol·licitats.
-      </p>
-
-      <h3>5. Els Teus Drets</h3>
-      <p>
-        Tens dret a accedir, rectificar i suprimir les teves dades, així com a la limitació, la portabilitat i l'oposició
-        al seu tractament. Per exercir aquests drets, posa't en contacte amb nosaltres a info@ruehomes.com.
-      </p>
-
-      <h3>6. Conservació de les Dades</h3>
-      <p>
-        Conservarem les teves dades mentre mantinguis relació amb nosaltres o durant el temps necessari
-        per complir les obligacions legals.
-      </p>
-    `,
-  },
   "Términos y Condiciones": {
     title: "Termes i Condicions",
     content: `

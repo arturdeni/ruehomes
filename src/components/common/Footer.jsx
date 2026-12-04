@@ -113,6 +113,7 @@ const Footer = () => {
           isOpen={modalOpen}
           onClose={closeModal}
           section={selectedSection}
+          onSectionChange={setSelectedSection}
         />
 
         {/* Copyright */}

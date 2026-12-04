@@ -124,6 +124,60 @@
   text-decoration: underline;
 }
 
+.legal-modal-text .legal-updated {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.legal-modal-text h3 {
+  margin-top: 1.75rem;
+}
+
+.legal-modal-text h3:first-of-type {
+  margin-top: 0;
+}
+
+/* Tablas de los textos legales (modal y página /politica-privacidad) */
+.legal-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1rem;
+}
+
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.legal-table th,
+.legal-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid #e5e7eb;
+}
+
+.legal-table th {
+  font-weight: 500;
+  background-color: #f9fafb;
+}
+
+.legal-table td:first-child {
+  width: 45%;
+}
+
+@media (max-width: 640px) {
+  .legal-table {
+    font-size: 0.875rem;
+  }
+
+  .legal-table th,
+  .legal-table td {
+    padding: 0.5rem;
+  }
+}
+
 .legal-modal-footer {
   position: sticky;
   bottom: 0;

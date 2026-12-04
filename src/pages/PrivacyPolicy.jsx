@@ -1,9 +1,29 @@
 // src/pages/PrivacyPolicy.jsx
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../i18n/LanguageContext";
+import LegalModal from "../components/common/LegalModal";
+import privacyPolicy from "../legal/privacyPolicy";
 
 const PrivacyPolicy = () => {
-  const { t } = useLanguage();
+  const { lang } = useLanguage();
+  const policy = privacyPolicy[lang] || privacyPolicy.es;
+  const [legalSection, setLegalSection] = useState(null);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${policy.title} | Rue Homes`;
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [policy.title]);
+
+  // «Política de Cookies» (data-legal) se abre en el modal legal
+  const handleContentClick = (e) => {
+    const link = e.target.closest("[data-legal]");
+    if (!link) return;
+    e.preventDefault();
+    setLegalSection(link.dataset.legal);
+  };
   const sectionRef = useRef(null);
   const titleRef = useRef(null);
   const contentRef = useRef(null);
@@ -33,7 +53,8 @@ const PrivacyPolicy = () => {
           }
         });
       },
-      { threshold: 0.1 }
+      // threshold 0: la sección es muy alta (texto legal largo) y en móvil nunca llegaría al 10 % visible
+      { threshold: 0 }
     );
 
     if (sectionRef.current) {
@@ -49,84 +70,26 @@ const PrivacyPolicy = () => {
         <div className="container">
           {/* Título */}
           <div ref={titleRef} className="privacy-policy-header">
-            <h1 className="privacy-policy-main-title">{t("Política de Privacidad")}</h1>
-            <p className="privacy-policy-subtitle">
-              {t("En RueHomes nos comprometemos a proteger tu privacidad y tus datos personales.")}
-            </p>
+            <h1 className="privacy-policy-main-title">{policy.title}</h1>
+            <p className="privacy-policy-subtitle">{policy.lastUpdated}</p>
           </div>
 
-          {/* Contenido */}
-          <div ref={contentRef} className="privacy-policy-content">
-            <section className="privacy-section">
-              <h2>{t("1. Responsable del Tratamiento")}</h2>
-              <p>
-                {t("RUE HOMES REAL ESTATE S.L., con NIF B09832320 y domicilio en Rambla Catalunya, 79 Entresuelo 2a - Barcelona (08007), es el responsable del tratamiento de los datos personales que nos facilites a través de esta web.")}
-              </p>
-              <p>
-                <strong>{t("Registro Mercantil:")}</strong>{" "}
-                {t("El titular de la presente página web se encuentra inscrito en el Registro Mercantil de Barcelona de conformidad con lo previsto en los artículos 18 del Código de Comercio y 6 del Reglamento del Registro Mercantil, al haber quedado INSCRITA la escritura notarial de cambio de denominación, ampliación de objeto, modificación de los artículos 1º y 2º de los estatutos sociales, en el TOMO/I.R.U.S. 1000381757155, FOLIO 1, HOJA B 576887, INSCRIPCION 4.")}
-              </p>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("2. Datos que Recopilamos")}</h2>
-              <p>{t("Recopilamos los siguientes datos personales cuando utilizas nuestros servicios:")}</p>
-              <ul>
-                <li>{t("Nombre y apellidos")}</li>
-                <li>{t("Dirección de correo electrónico")}</li>
-                <li>{t("Número de teléfono")}</li>
-                <li>{t("ID de usuario de redes sociales (cuando interactúas con nosotros a través de estas plataformas)")}</li>
-                <li>{t("Información sobre propiedades de interés")}</li>
-              </ul>
-              <p>
-                <strong>{t("Uso de la API de Meta:")}</strong>{" "}
-                {t("Esta aplicación propiedad de RUE HOMES REAL ESTATE S.L. utiliza los datos de la API de Meta para gestionar comentarios y mensajes de la cuenta de Rue Homes con fines de atención al cliente. No compartimos datos con terceros.")}
-              </p>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("3. Finalidad del Tratamiento")}</h2>
-              <p>{t("Utilizamos tus datos personales para:")}</p>
-              <ul>
-                <li>{t("Gestionar consultas y solicitudes de información")}</li>
-                <li>{t("Proporcionar servicios inmobiliarios")}</li>
-                <li>{t("Enviar comunicaciones comerciales (con tu consentimiento)")}</li>
-                <li>{t("Mejorar nuestros servicios")}</li>
-              </ul>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("4. Base Legal")}</h2>
-              <p>{t("El tratamiento de tus datos se basa en tu consentimiento y en la ejecución de servicios solicitados.")}</p>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("5. Tus Derechos")}</h2>
-              <p>
-                {t("Tienes derecho a acceder, rectificar, suprimir, limitar, portabilidad y oposición al tratamiento de tus datos. Para ejercer estos derechos, contacta con nosotros en")}{" "}
-                <a href="mailto:info@ruehomes.com" className="privacy-link">
-                  info@ruehomes.com
-                </a>.
-              </p>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("6. Conservación de Datos")}</h2>
-              <p>{t("Conservaremos tus datos mientras mantengas relación con nosotros o durante el tiempo necesario para cumplir con obligaciones legales.")}</p>
-            </section>
-
-            <section className="privacy-section">
-              <h2>{t("7. Contacto")}</h2>
-              <p>{t("Si tienes cualquier pregunta sobre nuestra Política de Privacidad o deseas ejercer tus derechos, puedes contactarnos en:")}</p>
-              <ul className="contact-details">
-                <li><strong>{t("Email:")}</strong> <a href="mailto:info@ruehomes.com" className="privacy-link">info@ruehomes.com</a></li>
-                <li><strong>{t("Teléfono:")}</strong> <a href="tel:+34642709257" className="privacy-link">+34 642 70 92 57</a></li>
-                <li><strong>{t("Dirección:")}</strong> {t("Rambla Catalunya, 79 Entresuelo 2a - Barcelona (08007)")}</li>
-              </ul>
-            </section>
-          </div>
+          {/* Contenido (texto compartido con el modal del footer) */}
+          <div
+            ref={contentRef}
+            className="privacy-policy-content"
+            onClick={handleContentClick}
+            dangerouslySetInnerHTML={{ __html: policy.content }}
+          />
         </div>
       </section>
+
+      <LegalModal
+        isOpen={Boolean(legalSection)}
+        onClose={() => setLegalSection(null)}
+        section={legalSection}
+        onSectionChange={setLegalSection}
+      />
 
       <style jsx>{`
         .privacy-policy-page {
@@ -183,57 +146,66 @@ const PrivacyPolicy = () => {
           backdrop-filter: blur(10px);
         }
 
-        .privacy-section {
-          margin-bottom: 3rem;
-        }
-
-        .privacy-section:last-child {
-          margin-bottom: 0;
-        }
-
-        .privacy-section h2 {
+        .privacy-policy-content h3 {
           font-family: var(--font-titles);
           font-size: 1.75rem;
           color: var(--color-rust);
           font-weight: 400;
-          margin-bottom: 1rem;
+          margin: 3rem 0 1rem;
           letter-spacing: -0.01em;
         }
 
-        .privacy-section p {
+        .privacy-policy-content h3:first-child {
+          margin-top: 0;
+        }
+
+        .privacy-policy-content p,
+        .privacy-policy-content ul,
+        .privacy-policy-content .legal-table {
           font-family: var(--font-secondary);
-          font-size: 1rem;
           color: var(--color-rust);
+        }
+
+        .privacy-policy-content p {
+          font-size: 1rem;
           line-height: 1.8;
           margin-bottom: 1rem;
         }
 
-        .privacy-section ul {
-          font-family: var(--font-secondary);
+        .privacy-policy-content ul {
           font-size: 1rem;
-          color: var(--color-rust);
           line-height: 1.8;
+          list-style: disc;
           margin-left: 1.5rem;
           margin-bottom: 1rem;
         }
 
-        .privacy-section li {
+        .privacy-policy-content li {
           margin-bottom: 0.5rem;
         }
 
-        .contact-details {
-          list-style: none;
-          margin-left: 0;
-        }
-
-        .privacy-link {
+        .privacy-policy-content a {
           color: var(--color-rust);
           text-decoration: underline;
+          overflow-wrap: anywhere;
           transition: color var(--transition-normal);
         }
 
-        .privacy-link:hover {
+        .privacy-policy-content a:hover {
           color: var(--color-rust-dark);
+        }
+
+        .privacy-policy-content .legal-table-wrap {
+          margin-bottom: 1.25rem;
+        }
+
+        .privacy-policy-content .legal-table th,
+        .privacy-policy-content .legal-table td {
+          border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .privacy-policy-content .legal-table th {
+          background-color: rgba(255, 255, 255, 0.5);
         }
 
         /* ===== RESPONSIVE DESIGN ===== */
@@ -254,12 +226,12 @@ const PrivacyPolicy = () => {
             padding: 2.5rem;
           }
 
-          .privacy-section h2 {
+          .privacy-policy-content h3 {
             font-size: 1.5rem;
           }
 
-          .privacy-section p,
-          .privacy-section ul {
+          .privacy-policy-content p,
+          .privacy-policy-content ul {
             font-size: 0.95rem;
           }
         }
@@ -285,16 +257,13 @@ const PrivacyPolicy = () => {
             padding: 2rem 1.5rem;
           }
 
-          .privacy-section {
-            margin-bottom: 2rem;
-          }
-
-          .privacy-section h2 {
+          .privacy-policy-content h3 {
             font-size: 1.35rem;
+            margin-top: 2rem;
           }
 
-          .privacy-section p,
-          .privacy-section ul {
+          .privacy-policy-content p,
+          .privacy-policy-content ul {
             font-size: 0.9rem;
           }
         }

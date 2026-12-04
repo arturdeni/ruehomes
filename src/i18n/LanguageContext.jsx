@@ -12,6 +12,9 @@ export const LANGUAGES = ["es", "ca"];
 const LanguageContext = createContext(null);
 
 const readStoredLang = () => {
+  // ?lang=ca / ?lang=es en la URL manda (p. ej. enlaces externos a /politica-privacidad)
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  if (LANGUAGES.includes(urlLang)) return urlLang;
   try {
     return localStorage.getItem(STORAGE_KEY) === "ca" ? "ca" : "es";
   } catch {
@@ -24,6 +27,14 @@ const interpolate = (text, vars) =>
 
 export const LanguageProvider = ({ children }) => {
   const [lang, setLang] = useState(readStoredLang);
+
+  // Quita ?lang= de la URL una vez aplicado, para que el selector ES | CA mande a partir de ahí
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("lang")) return;
+    url.searchParams.delete("lang");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
